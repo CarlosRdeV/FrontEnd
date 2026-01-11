@@ -1,0 +1,134 @@
+<div class="container">
+  <header class="header">
+    <h1>🔔 {{ title() }}</h1>
+    <p class="subtitle">Solo usa tu endpoint: POST /api/notificaciones/enviar</p>
+  </header>
+
+  <!-- Paso 1: Obtener Token -->
+  <section class="card card-primary">
+    <h2>📱 Paso 1: Obtener Token FCM</h2>
+    <p class="description">Solicita permiso al navegador y obtén tu token único</p>
+
+    <button class="btn btn-primary" (click)="obtenerToken()">
+      🔑 Solicitar Permiso y Obtener Token
+    </button>
+
+    @if (token) {
+      <div class="token-box">
+        <strong>✅ Token FCM obtenido:</strong>
+        <div class="token-value">{{ token }}</div>
+        <button class="btn btn-small" (click)="copiarToken()">📋 Copiar Token</button>
+      </div>
+    }
+  </section>
+
+  <!-- Paso 2: Enviar Notificación -->
+  <section class="card card-warning">
+    <h2>📤 Paso 2: Enviar Notificación</h2>
+    <p class="description">Usa tu endpoint existente para enviar una notificación</p>
+
+    <div class="form-group">
+      <label for="titulo">Título de la notificación:</label>
+      <input
+        id="titulo"
+        type="text"
+        class="input"
+        [(ngModel)]="tituloNotificacion"
+        placeholder="Ej: Prueba de Notificación"
+        maxlength="100">
+    </div>
+
+    <div class="form-group">
+      <label for="mensajeNoti">Mensaje de la notificación:</label>
+      <input
+        id="mensajeNoti"
+        type="text"
+        class="input"
+        [(ngModel)]="mensajeNotificacion"
+        placeholder="Ej: Este es un mensaje de prueba"
+        maxlength="200">
+    </div>
+
+    <button
+      class="btn btn-warning"
+      (click)="enviarNotificacion()"
+      [disabled]="!token">
+      📨 Enviar Notificación a Mi Mismo
+    </button>
+
+    @if (!token) {
+      <p class="warning">⚠️ Primero debes obtener el token en el Paso 1</p>
+    }
+  </section>
+
+  <!-- Mensajes de Estado -->
+  @if (mensaje) {
+    <div class="message-box" 
+         [class.success]="mensaje.includes('✅')" 
+         [class.error]="mensaje.includes('❌')">
+      {{ mensaje }}
+    </div>
+  }
+
+  <!-- Información del Backend -->
+  <section class="card card-info">
+    <h2>🔧 Información del Backend</h2>
+    <p class="description">Endpoint que se está usando:</p>
+    
+    <div class="info-box">
+      <code>POST http://localhost:8083/api/notificaciones/enviar</code>
+    </div>
+
+    <p style="margin-top: 15px;">
+      <strong>Body esperado:</strong>
+    </p>
+    <pre class="code-block">&#123;
+  "token": "tu-token-fcm-aqui",
+  "titulo": "Título de la notificación",
+  "mensaje": "Cuerpo del mensaje"
+&#125;</pre>
+
+    <button class="btn btn-info btn-small" (click)="verificarBackend()">
+      🔍 Verificar si Backend está corriendo
+    </button>
+  </section>
+
+  <!-- Instrucciones -->
+  <section class="card card-help">
+    <h2>📖 Instrucciones</h2>
+    <ol class="instructions">
+      <li>
+        <strong>Asegúrate que tu backend esté corriendo:</strong>
+        <br>Debe estar en <code>http://localhost:8083</code>
+      </li>
+      <li>
+        <strong>Paso 1:</strong> Haz clic en "Obtener Token" y acepta los permisos
+      </li>
+      <li>
+        <strong>Paso 2:</strong> Personaliza el título y mensaje (opcional)
+      </li>
+      <li>
+        <strong>Paso 3:</strong> Haz clic en "Enviar Notificación"
+      </li>
+      <li>
+        <strong>¡Listo!</strong> Deberías ver una notificación en tu navegador 🎉
+      </li>
+    </ol>
+
+    <div class="tips">
+      <h3>💡 Tips para Solucionar Problemas:</h3>
+      <ul>
+        <li>Si no aparece el permiso: Usa <code>http://127.0.0.1:4200</code> en lugar de localhost</li>
+        <li>Si el backend no responde: Verifica que esté corriendo con <code>./mvnw spring-boot:run</code></li>
+        <li>Abre <strong>DevTools (F12) → Console</strong> para ver logs detallados</li>
+        <li>Verifica que el Service Worker esté activo: <strong>DevTools → Application → Service Workers</strong></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>Sistema de Notificaciones Push - Versión Simplificada</p>
+    <p class="small">Solo usa tu endpoint: <code>POST /api/notificaciones/enviar</code></p>
+  </footer>
+</div>
